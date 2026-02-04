@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be Mine 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4b7d, #ff8fab);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .card {
+        background: rgba(0,0,0,0.25);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        font-size: 2.4rem;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background: #ffccd5;
+        color: #b3003b;
+    }
+
+    #no {
+        background: #222;
+        color: white;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="question">Will you be mine, <br> Anagha? 💖</h1>
+    <button id="yes" onclick="yesClick()">Yes 💕</button>
+    <button id="no" onclick="noClick()">No 😒</button>
+</div>
+
+<script>
+    let noTexts = [
+        "Really? 😶",
+        "Seriously? 😐",
+        "I’ll be hurt 🥺",
+        "Don’t do this 💔",
+        "Last chance 😭"
+    ];
+
+    let count = 0;
+
+    function noClick() {
+        if (count < noTexts.length) {
+            document.getElementById("no").innerText = noTexts[count];
+            count++;
+        } else {
+            // Both become YES 😈
+            let noBtn = document.getElementById("no");
+            noBtn.innerText = "Yes 💕";
+            noBtn.style.background = "#ffccd5";
+            noBtn.style.color = "#b3003b";
+            noBtn.onclick = yesClick;
+        }
+    }
+
+    function yesClick() {
+        document.getElementById("question").innerText =
+            "YAYYY Anagha!! 💕 You’re mine now 😍";
+        document.getElementById("yes").style.display = "none";
+        document.getElementById("no").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
